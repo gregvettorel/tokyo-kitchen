@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Kitchen — Japanese comfort food since 1998</title>
+  <meta name="description" content="Tokyo Kitchen: traditional Japanese recipes, a warm room and table service since 1998. Book a table or order online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Saira+Semi+Condensed:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
+  <script>/* hero variant chosen before first paint, so there is no flash */
+    (function () { var q = new URLSearchParams(location.search).get("hero"); var v = q || localStorage.getItem("tk-hero") || "classic";
+      document.documentElement.dataset.hero = v === "repeat" ? "repeat" : "classic"; })();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Tokyo Kitchen, home">
+        <span class="logo__big">TOKYO</span>
+        <span class="logo__since">Since 1998</span>
+        <span class="logo__small">KITCHEN</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--sm" href="#reserve">Book</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="order.html">Order online</a></li>
+        </ul>
+        <a class="btn" href="#reserve">Book a table</a>
+        <p class="nav__hours"><span>Mon–Fri 18:00–23:00</span> <span>Sat 11:30–14:30 &amp; 18:00–23:00</span> <span>Sun closed</span></p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <p class="hero__yum" aria-hidden="true"><span>YUM</span><span>MY!</span></p>
+        <div class="hero__repeat" aria-hidden="true"></div>
+
+        <a class="bowl" href="order.html" aria-label="Order our ramen online">
+          <span class="bowl__shadow" aria-hidden="true"></span>
+
+          <canvas class="steam" aria-hidden="true"></canvas>
+
+          <img class="bowl__img" src="assets/ramen-bowl.webp" width="800" height="800"
+               alt="A steaming bowl of ramen with soft-boiled eggs, chili paste and spring onions">
+
+          <span class="bowl__sticker" aria-hidden="true">Ramen · order online →</span>
+        </a>
+      </div>
+
+      <div class="hero__copy wrap">
+        <h1 id="hero-title">Ramen, gyoza &amp; karaage. Since&nbsp;1998.</h1>
+        <p class="hero__lede">Eat in, pick up or get it delivered.</p>
+        <div class="hero__ctas">
+          <a class="btn" href="#reserve">Book a table</a>
+          <a class="btn btn--ghost" href="order.html">Order online</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STORY / PILLARS ============ -->
+    <section class="story" id="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <h2 class="stamp stamp--right" id="story-title"><span>A little corner</span> <span>of Tokyo</span></h2>
+
+        <div class="story__body">
+          <figure class="story__photo">
+            <img src="assets/yangnyeom-chicken.webp" alt="Glazed karaage chicken with sesame and chopsticks" loading="lazy" width="800" height="1066">
+            <figcaption>Karaage, fried to order</figcaption>
+          </figure>
+
+          <div class="story__card">
+            <div class="story__intro">
+              <p class="story__eyebrow">Our story · since 1998</p>
+              <p class="story__lead">We cook the food we grew up with.</p>
+              <p>Broth that simmers through the night, gyoza folded by hand every morning and karaage fried the moment you order it. Same family, same recipes, same little room since 1998.</p>
+            </div>
+
+            <ol class="story__pillars">
+              <li>
+                <span class="story__num" aria-hidden="true">01</span>
+                <div><h3>Authentic</h3><p>Traditional Japanese recipes, passed down through generations.</p></div>
+              </li>
+              <li>
+                <span class="story__num" aria-hidden="true">02</span>
+                <div><h3>Atmosphere</h3><p>A warm, inviting room that works for a quick bowl or a long dinner.</p></div>
+              </li>
+              <li>
+                <span class="story__num" aria-hidden="true">03</span>
+                <div><h3>Experience</h3><p>Proper table service, the way it's done in Tokyo.</p></div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============
+         Stand-in photos from Unsplash (free under the Unsplash License): swap for the restaurant's own. -->
+    <section class="gallery" aria-label="Inside the restaurant">
+      <div class="gallery__track" id="gallery-track" tabindex="0" role="region" aria-label="Photos of the restaurant, drag or swipe to look around">
+        <ul class="gallery__list">
+          <li class="shot shot--lg shot--land shot--tape" style="--r:-2.5deg; --y:-14px">
+            <figure><img src="assets/gallery-1.webp" alt="A ramen stall with red banners and paper lanterns" loading="lazy" decoding="async"><figcaption>The ramen bar</figcaption></figure>
+          </li>
+          <li class="shot shot--sm shot--portrait" style="--r:3deg; --y:46px">
+            <figure><img src="assets/gallery-2.webp" alt="A narrow alley lit by red paper lanterns" loading="lazy" decoding="async"><figcaption>Red lanterns out front</figcaption></figure>
+          </li>
+          <li class="shot shot--md shot--land" style="--r:-1deg; --y:-30px">
+            <figure><img src="assets/gallery-3.webp" alt="Diners at a warmly lit wooden counter" loading="lazy" decoding="async"><figcaption>Friday night, full house</figcaption></figure>
+          </li>
+          <li class="shot shot--sm shot--square shot--tape" style="--r:4deg; --y:30px">
+            <figure><img src="assets/gallery-4.webp" alt="Pan-fried gyoza on a black plate" loading="lazy" decoding="async"><figcaption>Gyoza, crisp side up</figcaption></figure>
+          </li>
+          <li class="shot shot--lg shot--land" style="--r:1.5deg; --y:6px">
+            <figure><img src="assets/gallery-5.webp" alt="Two chefs cooking behind white noren curtains" loading="lazy" decoding="async"><figcaption>Open kitchen</figcaption></figure>
+          </li>
+          <li class="shot shot--md shot--square" style="--r:-3.5deg; --y:-24px">
+            <figure><img src="assets/gallery-6.webp" alt="Hands folding a gyoza with vegetable filling" loading="lazy" decoding="async"><figcaption>Folding gyoza</figcaption></figure>
+          </li>
+          <li class="shot shot--lg shot--portrait shot--tape" style="--r:2deg; --y:-4px">
+            <figure><img src="assets/gallery-7.webp" alt="A wooden entrance with an orange curtain, lit at night" loading="lazy" decoding="async"><figcaption>The front door</figcaption></figure>
+          </li>
+          <li class="shot shot--sm shot--land" style="--r:-1.5deg; --y:40px">
+            <figure><img src="assets/gallery-8.webp" alt="Stacked bowls and chopsticks on a wooden counter" loading="lazy" decoding="async"><figcaption>Bowls ready at the counter</figcaption></figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ ORDER ONLINE TEASER (replaces the full menu) ============ -->
+    <section class="order-band" aria-labelledby="order-title">
+      <div class="wrap">
+        <div class="order-band__card">
+          <div>
+            <h2 id="order-title">Craving it at home?</h2>
+            <p>Ramen, gyoza, karaage and the rest of the menu, ready for pickup or delivery.</p>
+          </div>
+          <a class="btn" href="order.html">See the menu &amp; order →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVATION ============ -->
+    <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+      <img class="reserve__octopus" src="assets/octopus.webp" alt="" width="612" height="408" loading="lazy">
+      <div class="wrap">
+        <h2 class="stamp" id="reserve-title"><span>Reserve</span> <span>your spot!</span></h2>
+
+        <form class="booking" id="booking-form" novalidate>
+          <div class="booking__col">
+            <h3 class="booking__title">Book your table</h3>
+
+            <div class="field">
+              <label for="b-name">Name</label>
+              <input id="b-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="b-email">Email</label>
+              <input id="b-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="b-date">Date</label>
+              <input id="b-date" name="date" type="date" required>
+              <p class="field__hint" id="date-hint">We're closed on Sundays.</p>
+            </div>
+          </div>
+
+          <div class="booking__col">
+            <fieldset class="choice">
+              <legend>How many people?</legend>
+              <div class="choice__grid choice__grid--party" id="party-options"></div>
+              <p class="field__hint">More than 10? Give us a call.</p>
+            </fieldset>
+
+            <fieldset class="choice">
+              <legend>Choose a time</legend>
+              <div class="choice__grid choice__grid--time" id="time-options"></div>
+            </fieldset>
+
+            <button class="btn btn--light booking__submit" type="submit">Confirm reservation</button>
+            <p class="booking__status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Tokyo Kitchen, home">
+        <span class="logo__big">TOKYO</span>
+        <span class="logo__since">Since 1998</span>
+        <span class="logo__small">KITCHEN</span>
+      </a>
+      <div class="footer-col">
+        <h2>Visit</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#story">About us</a></li>
+          <li><a href="#reserve">Reservations</a></li>
+          <li><a href="order.html">Order online</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Info</h2>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Allergies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Opening hours</h2>
+        <dl class="hours">
+          <dt>Mon – Fri</dt><dd>18:00 – 23:00</dd>
+          <dt>Saturday</dt><dd>11:30 – 14:30<br>18:00 – 23:00</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+      <div class="footer-chopsticks" aria-hidden="true">
+        <svg viewBox="0 0 80 300">
+          <g class="stick stick--l"><path d="M10 14 L21 6 L32 14 L32 380 L10 380 Z" fill="#753730"/><rect x="21" y="10" width="11" height="370" fill="#5a2823"/><rect x="10" y="88" width="22" height="5" fill="#e8cfb2"/><rect x="10" y="98" width="22" height="5" fill="#e8cfb2"/></g>
+          <g class="stick stick--r"><path d="M46 14 L57 6 L68 14 L68 380 L46 380 Z" fill="#753730"/><rect x="57" y="10" width="11" height="370" fill="#5a2823"/><rect x="46" y="88" width="22" height="5" fill="#e8cfb2"/><rect x="46" y="98" width="22" height="5" fill="#e8cfb2"/></g>
+        </svg>
+      </div>
+      <p class="footer-bottom">© <span id="year">2026</span> Tokyo Kitchen</p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="common.js"></script>
+  <script src="home.js"></script>
+  <script src="steam.js"></script>
+  <script src="hero-variant.js"></script>
+</body>
+</html>

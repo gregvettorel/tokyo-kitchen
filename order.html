@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order online — Tokyo Kitchen</title>
+  <meta name="description" content="Order Tokyo Kitchen's Japanese dishes online for pickup or delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Saira+Semi+Condensed:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="order.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Tokyo Kitchen, home">
+        <span class="logo__big">TOKYO</span>
+        <span class="logo__since">Since 1998</span>
+        <span class="logo__small">KITCHEN</span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn--sm" href="index.html#reserve">Book</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#story">Our story</a></li>
+          <li><a href="order.html" aria-current="page">Order online</a></li>
+        </ul>
+        <a class="btn" href="index.html#reserve">Book a table</a>
+        <p class="nav__hours"><span>Mon–Fri 18:00–23:00</span> <span>Sat 11:30–14:30 &amp; 18:00–23:00</span> <span>Sun closed</span></p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="order-head">
+      <h1>Order online</h1>
+      <p>Pick up at the restaurant or get it delivered.</p>
+    </header>
+
+    <div class="order-layout">
+      <section class="menu" aria-label="Menu">
+        <div class="filters" role="group" aria-label="Filter the menu">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="appetizers" aria-pressed="false">Appetizers</button>
+          <button type="button" data-filter="ramen" aria-pressed="false">Ramen</button>
+          <button type="button" data-filter="mains" aria-pressed="false">Mains</button>
+          <button type="button" data-filter="sides" aria-pressed="false">Sides</button>
+        </div>
+        <div id="menu-list"></div>
+      </section>
+
+      <aside class="cart" id="cart" aria-labelledby="cart-title">
+        <div class="cart__head">
+          <h2 id="cart-title">Your order</h2>
+          <button class="cart__close" type="button" aria-label="Close order">✕</button>
+        </div>
+
+        <fieldset class="fulfil">
+          <legend class="visually-hidden">Pickup or delivery</legend>
+          <label><input type="radio" name="fulfil" value="pickup" checked><span>Pickup</span></label>
+          <label><input type="radio" name="fulfil" value="delivery"><span>Delivery</span></label>
+        </fieldset>
+
+        <ul class="cart__items" id="cart-items" aria-live="polite"></ul>
+        <p class="cart__empty" id="cart-empty">Nothing here yet. Add a dish from the menu to get started.</p>
+
+        <dl class="cart__totals">
+          <div><dt>Subtotal</dt><dd id="t-sub">$0.00</dd></div>
+          <div id="row-delivery" hidden><dt>Delivery</dt><dd id="t-del">$3.50</dd></div>
+          <div class="cart__total"><dt>Total</dt><dd id="t-total">$0.00</dd></div>
+        </dl>
+        <button class="btn btn--block" id="checkout" type="button" disabled>Checkout</button>
+
+        <form class="details" id="details" novalidate hidden aria-labelledby="details-title">
+          <h3 class="details__title" id="details-title" tabindex="-1">Your details</h3>
+          <div class="dfield">
+            <label for="d-name">Name</label>
+            <input id="d-name" name="name" autocomplete="name" required aria-describedby="d-name-err">
+            <p class="dfield__err" id="d-name-err"></p>
+          </div>
+          <div class="dfield">
+            <label for="d-phone">Phone <small>so we can reach you about your order</small></label>
+            <input id="d-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="d-phone-err">
+            <p class="dfield__err" id="d-phone-err"></p>
+          </div>
+          <div class="dfield" data-delivery-only>
+            <label for="d-address">Delivery address</label>
+            <textarea id="d-address" name="address" rows="2" autocomplete="street-address" aria-describedby="d-address-err"></textarea>
+            <p class="dfield__err" id="d-address-err"></p>
+          </div>
+          <div class="dfield" data-delivery-only>
+            <label for="d-notes">Notes for the driver <small>optional</small></label>
+            <input id="d-notes" name="notes" placeholder="Buzzer, floor, gate code…">
+          </div>
+          <button class="btn btn--block" id="place-order" type="submit">Place order</button>
+          <button class="details__back" id="details-back" type="button">← Back to basket</button>
+        </form>
+
+        <p class="cart__note" id="checkout-note" role="status" tabindex="-1"></p>
+      </aside>
+    </div>
+
+    <button class="cart-bar" id="cart-bar" type="button" aria-controls="cart" aria-expanded="false" hidden>
+      <span>View order</span><span id="cart-bar-count">0 items</span><strong id="cart-bar-total">$0.00</strong>
+    </button>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Tokyo Kitchen, home">
+        <span class="logo__big">TOKYO</span>
+        <span class="logo__since">Since 1998</span>
+        <span class="logo__small">KITCHEN</span>
+      </a>
+      <div class="footer-col">
+        <h2>Visit</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#story">About us</a></li>
+          <li><a href="index.html#reserve">Reservations</a></li>
+          <li><a href="order.html">Order online</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Info</h2>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Allergies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Opening hours</h2>
+        <dl class="hours">
+          <dt>Mon – Fri</dt><dd>18:00 – 23:00</dd>
+          <dt>Saturday</dt><dd>11:30 – 14:30<br>18:00 – 23:00</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+      <div class="footer-chopsticks" aria-hidden="true">
+        <svg viewBox="0 0 80 300">
+          <g class="stick stick--l"><path d="M10 14 L21 6 L32 14 L32 380 L10 380 Z" fill="#753730"/><rect x="21" y="10" width="11" height="370" fill="#5a2823"/><rect x="10" y="88" width="22" height="5" fill="#e8cfb2"/><rect x="10" y="98" width="22" height="5" fill="#e8cfb2"/></g>
+          <g class="stick stick--r"><path d="M46 14 L57 6 L68 14 L68 380 L46 380 Z" fill="#753730"/><rect x="57" y="10" width="11" height="370" fill="#5a2823"/><rect x="46" y="88" width="22" height="5" fill="#e8cfb2"/><rect x="46" y="98" width="22" height="5" fill="#e8cfb2"/></g>
+        </svg>
+      </div>
+      <p class="footer-bottom">© <span id="year">2026</span> Tokyo Kitchen</p>
+    </div>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="order.js"></script>
+</body>
+</html>
