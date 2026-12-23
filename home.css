@@ -10,15 +10,6 @@
   --bowl: min(580px, 94vw, calc(100vh - 230px));
   height: calc(var(--bowl) * 1.02); margin-top: .5rem;
 }
-.hero__yum {
-  position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-weight: 900; line-height: .8; letter-spacing: .02em;
-  font-size: calc(var(--bowl) * .62); color: rgba(92, 42, 37, .2); user-select: none;
-  transition: letter-spacing .5s cubic-bezier(.2,.8,.2,1), color .5s ease;
-}
-.hero__yum span:last-child { transform: translateX(.08em); }
-.hero__stage:has(.bowl:hover) .hero__yum,
-.hero__stage:has(.bowl:focus-visible) .hero__yum { letter-spacing: .12em; color: rgba(92, 42, 37, .28); }
 
 /* The link box itself ignores the pointer; only a fixed ellipse over the bowl
    counts as "hovering". It doesn't move with the bowl, so hover never flickers. */
@@ -37,6 +28,7 @@
   transform-origin: 50% 80%;
   transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
   animation: bowl-breathe 6s ease-in-out infinite;
+  filter: drop-shadow(0 18px 24px rgba(74, 34, 30, .25));
 }
 .bowl__shadow {
   position: absolute; left: 16%; right: -2%; bottom: 6%; height: 20%; z-index: 0;
@@ -69,10 +61,8 @@
   transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), opacity .15s ease-out;
 }
 
-/* ---------- Hero variant B: repeating YUMMY background ---------- */
-.hero__repeat { display: none; }
-[data-hero="repeat"] .hero__yum { display: none; }
-[data-hero="repeat"] .hero__repeat {
+/* ---------- Hero background: YUMMY repeated in drifting rows (hero.js) ---------- */
+.hero__repeat {
   display: flex; flex-direction: column; justify-content: center;
   position: absolute; z-index: 0; top: 1.5rem; bottom: 2.25rem; left: 50%; width: 100vw; transform: translateX(-50%);
   overflow: hidden; pointer-events: none; user-select: none;
@@ -98,25 +88,7 @@
 @keyframes rep-left  { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
 @keyframes rep-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* the bowl's floor shadow reads better a touch stronger on the busy pattern */
-[data-hero="repeat"] .bowl__shadow { opacity: 1; }
-[data-hero="repeat"] .bowl__img { filter: drop-shadow(0 18px 24px rgba(74, 34, 30, .25)); }
-
 @media (prefers-reduced-motion: reduce) { .rep__track { animation: none; } }
-
-/* Design-review switch (remove once a hero is chosen) */
-.variant-switch {
-  position: fixed; left: 1rem; bottom: 1rem; z-index: 50; display: flex; align-items: center; gap: .25rem;
-  background: var(--cream); border: 2px solid var(--maroon); border-radius: 999px; padding: .25rem;
-  box-shadow: 4px 4px 0 var(--maroon); font: 800 .9rem var(--font-display); letter-spacing: .08em; text-transform: uppercase;
-}
-.variant-switch span { padding: 0 .5rem; color: var(--maroon); }
-.variant-switch button {
-  border: 0; border-radius: 999px; padding: .4rem .8rem; background: none; color: var(--maroon);
-  font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer;
-}
-.variant-switch button[aria-pressed="true"] { background: var(--maroon); color: var(--cream); }
-.menu-open .variant-switch { display: none; }
 
 /* Hero copy */
 .hero__copy { position: relative; text-align: center; margin-top: 0; }
@@ -181,8 +153,7 @@
 .gallery__track {
   overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain;
   scrollbar-width: none;   /* it drifts on its own; drag or swipe to move it */
-  /* first photo lines up with the page content; room above/below for the tilts */
-  padding: 3rem max(1.5rem, calc((100vw - var(--wrap)) / 2)) 3.25rem;
+  padding: 3rem 1.5rem 3.25rem;   /* room above/below for the tilts */
   cursor: grab;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
           mask-image: linear-gradient(90deg, transparent, #000 4rem, #000 calc(100% - 4rem), transparent);
@@ -244,10 +215,16 @@
 .reserve { position: relative; padding: 1rem 0 4.5rem; }
 .reserve .wrap { position: relative; }
 .reserve__octopus {
-  position: absolute; left: 0; top: 46%; width: clamp(200px, 27vw, 420px); z-index: 0;
-  transform-origin: 0 50%; animation: octo-sway 9s ease-in-out infinite;
+  position: absolute; left: 0; top: 46%; width: clamp(200px, 27vw, 420px); z-index: 0; pointer-events: none;
 }
-@keyframes octo-sway { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(3deg) translateY(-6px); } }
+.reserve__octopus img { display: block; width: 100%; height: auto; }
+/* Drawn by octopus.js; larger than the image so the tentacles have room to move */
+.reserve__octopus canvas {
+  display: none; position: absolute; left: 0;
+  top: calc(-130% / 408 * 100); width: calc(702% / 612 * 100); height: calc(578% / 408 * 100);
+}
+.reserve__octopus.is-moving img { visibility: hidden; }
+.reserve__octopus.is-moving canvas { display: block; }
 
 .stamp {
   display: inline-flex; flex-direction: column; margin: 0 0 1.25rem 12%;

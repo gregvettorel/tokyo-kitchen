@@ -67,6 +67,7 @@
     }
     const nice = new Date(data.get('date') + 'T12:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
     status.textContent = `Thanks ${data.get('name').split(' ')[0]}! Table for ${data.get('party')} on ${nice} at ${data.get('time')}. (Draft: nothing is sent yet.)`;
+    document.dispatchEvent(new CustomEvent('booking:confirmed')); // the octopus waves (octopus.js)
   });
 })();
 
@@ -77,16 +78,25 @@
   const list = track.querySelector('.gallery__list');
   const originals = [...list.children];
 
-  // One copy of the photos after the originals, so the strip can loop without a visible jump
-  originals.forEach((li) => {
+  // Copies of the photos after the originals, so the strip can loop without a visible jump
+  const addCopy = () => originals.forEach((li) => {
     const copy = li.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     copy.classList.add('is-copy');
     list.appendChild(copy);
   });
+  addCopy();
   const firstCopy = list.children[originals.length];
-  let period = 0;
-  const measure = () => { period = firstCopy.offsetLeft - originals[0].offsetLeft; };
+
+  // The strip only ever scrolls between `start` and `start + period`: photos fill it edge to edge there
+  let start = 0, period = 0, seen = false;
+  const measure = () => {
+    start = originals[0].offsetLeft - track.offsetLeft;
+    period = firstCopy.offsetLeft - originals[0].offsetLeft;
+    while (period && list.children.length / originals.length < 1 + track.clientWidth / period) addCopy();
+    // open with the first photo near the left edge and the one before it peeking in
+    if (!seen) { ours = true; track.scrollLeft = start + period - Math.min(72, track.clientWidth * .12); pos = track.scrollLeft; }
+  };
 
   const SPEED = 22;              // px per second
   const RESUME_AFTER = 2500;     // ms after the visitor stops interacting
@@ -97,8 +107,8 @@
   const wrap = () => {
     if (!period) return;
     let x = track.scrollLeft, shift = 0;
-    if (x >= period) shift = -period;
-    else if (x <= 0 && (dragging || performance.now() < holdUntil)) shift = period;  // scrolling back past the start
+    if (x >= start + period) shift = -period;
+    else if (x < start) shift = period;   // scrolling back past the start
     if (shift) { ours = true; track.scrollLeft = x + shift; startLeft += shift; pos = track.scrollLeft; }
   };
   const hold = (ms = RESUME_AFTER) => { holdUntil = performance.now() + ms; };
@@ -110,7 +120,7 @@
     last = t;
     if (paused()) { pos = track.scrollLeft; return; }
     pos += SPEED * dt / 1000;
-    if (pos >= period) pos -= period;
+    if (pos >= start + period) pos -= period;
     ours = true;
     track.scrollLeft = pos;
   };
@@ -142,8 +152,8 @@
     let target = startLeft - dx;
     // loop around in either direction instead of stopping at an edge
     if (period) {
-      while (target < 0) { target += period; startLeft += period; }
-      while (target >= period) { target -= period; startLeft -= period; }
+      while (target < start) { target += period; startLeft += period; }
+      while (target >= start + period) { target -= period; startLeft -= period; }
     }
     track.scrollLeft = target;
   });
@@ -156,8 +166,9 @@
   // a drag shouldn't also count as a click on whatever is under the cursor
   track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
 
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(track);
-  new ResizeObserver(measure).observe(list);
+  new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) seen = true; }).observe(track);
+  const resized = new ResizeObserver(measure);
+  resized.observe(list); resized.observe(track);
   measure();
   raf = requestAnimationFrame(tick);
 })();

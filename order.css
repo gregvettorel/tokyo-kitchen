@@ -10,17 +10,17 @@ main.wrap { padding-bottom: 4rem; }
 .menu { min-width: 0; }
 .order-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 3rem; align-items: start; }
 
-/* ---------- Filters (pill bar from the design) ---------- */
+/* ---------- Filters: a solid pill, so it stays readable over the dishes while scrolling ---------- */
 .filters {
-  display: inline-flex; flex-wrap: wrap; gap: .25rem; padding: .3rem;
-  background: rgba(117, 55, 48, .14); border-radius: 999px; margin-bottom: 2.5rem;
-  position: sticky; top: calc(var(--hdr-offset, 0px) + .75rem); z-index: 5; backdrop-filter: blur(6px);
+  display: flex; gap: .25rem; width: max-content; max-width: 100%; padding: .3rem; margin-bottom: 2.5rem;
+  background: var(--cream); border: 2px solid var(--maroon); border-radius: 999px; box-shadow: 4px 4px 0 var(--maroon-dark);
+  position: sticky; top: calc(var(--hdr-offset, 0px) + .75rem); z-index: 5;
   transition: top .35s ease;
 }
 .filters button {
-  border: 0; background: transparent; color: var(--maroon); cursor: pointer;
-  font: 700 .85rem var(--font-body); letter-spacing: .14em; text-transform: uppercase;
-  padding: .55rem 1.1rem; border-radius: 999px; transition: background .15s ease, color .15s ease;
+  border: 0; border-radius: 999px; background: none; color: var(--maroon); cursor: pointer; white-space: nowrap;
+  font: 800 1.1rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+  min-height: 2.5rem; padding: 0 1.15rem; transition: background .15s ease, color .15s ease;
 }
 .filters button:hover { background: rgba(117, 55, 48, .14); }
 .filters button[aria-pressed="true"] { background: var(--maroon); color: var(--cream); }
@@ -134,8 +134,8 @@ main.wrap { padding-bottom: 4rem; }
   .cart.is-open { transform: translateY(0); visibility: visible; box-shadow: 0 -10px 40px rgba(74, 34, 30, .35), 0 0 0 100vmax rgba(40, 18, 16, .45); }
   .cart__close { display: block; }
   main.wrap { padding-bottom: 2rem; }
-  .filters { display: flex; overflow-x: auto; flex-wrap: nowrap; border-radius: 4px; }
-  .filters button { white-space: nowrap; }
+  .filters { overflow-x: auto; scrollbar-width: none; }
+  .filters button { flex: 1 0 auto; font-size: clamp(.92rem, 4vw, 1.1rem); letter-spacing: .05em; padding: 0 clamp(.5rem, 2.6vw, 1.15rem); }
 }
 
 /* Checkout details */

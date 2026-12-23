@@ -1,8 +1,6 @@
-/* Hero variant B: "YUMMY" repeated across the background in alternating
-   solid / outline rows that drift in opposite directions.
-   Plus a small switch (bottom-left) to compare it with the classic hero. */
+/* Hero background: "YUMMY" repeated in alternating solid / outline rows
+   that drift in opposite directions. */
 (() => {
-  const root = document.documentElement;
   const box = document.querySelector('.hero__repeat');
   const bowl = document.querySelector('.hero .bowl');
   if (!box) return;
@@ -16,7 +14,7 @@
   const ROW = .8, GAP = .16;               // cap height and gap, in em
   function build() {
     const h = box.clientHeight;
-    if (!h) return;                       // hidden (classic hero)
+    if (!h) return;
     const bowlW = bowl ? bowl.getBoundingClientRect().width : 580;
     const base = Math.min(128, Math.max(57.6, bowlW * .2));
     let n = Math.round((h + base * GAP) / (base * (ROW + GAP)));
@@ -46,24 +44,4 @@
     bowl.addEventListener('focus', () => setRate(3));
     bowl.addEventListener('blur', () => setRate(1));
   }
-
-  /* ---------- design-review switch ---------- */
-  const sw = document.createElement('div');
-  sw.className = 'variant-switch';
-  sw.setAttribute('role', 'group');
-  sw.setAttribute('aria-label', 'Hero design (preview)');
-  sw.innerHTML = '<span>Hero</span><button type="button" data-v="classic">Classic</button><button type="button" data-v="repeat">Repeat</button>';
-  document.body.append(sw);
-  const sync = () => sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === root.dataset.hero)));
-  sw.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    root.dataset.hero = b.dataset.v;
-    localStorage.setItem('tk-hero', b.dataset.v);
-    const url = new URL(location.href);
-    url.searchParams.set('hero', b.dataset.v);
-    history.replaceState(null, '', url);
-    sync();
-  });
-  sync();
 })();

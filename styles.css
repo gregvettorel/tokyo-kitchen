@@ -240,6 +240,8 @@ section[id] { scroll-margin-top: 1.5rem; }
 .footer-chopsticks:hover .stick--l, .footer-chopsticks.is-lifted .stick--l { transform: translate(-5px, -26px) rotate(-6deg); }
 .footer-chopsticks:hover .stick--r, .footer-chopsticks.is-lifted .stick--r { transform: translate(5px, -26px) rotate(6deg); transition-delay: .05s; }
 .footer-bottom { grid-column: 2 / -2; font-size: .85rem; opacity: .75; margin: 0; }
+.footer-bottom a { font-weight: 700; text-underline-offset: 3px; }
+.footer-bottom a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 880px) {
   .site-footer .wrap { grid-template-columns: 1fr 1fr; }
   .site-footer .logo { grid-column: 1 / -1; grid-row: auto; justify-self: start; }

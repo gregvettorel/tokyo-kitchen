@@ -10,9 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Saira+Semi+Condensed:wght@400;500;700&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="home.css">
-  <script>/* hero variant chosen before first paint, so there is no flash */
-    (function () { var q = new URLSearchParams(location.search).get("hero"); var v = q || localStorage.getItem("tk-hero") || "classic";
-      document.documentElement.dataset.hero = v === "repeat" ? "repeat" : "classic"; })();</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -46,7 +43,6 @@
     <!-- ============ HERO ============ -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__stage">
-        <p class="hero__yum" aria-hidden="true"><span>YUM</span><span>MY!</span></p>
         <div class="hero__repeat" aria-hidden="true"></div>
 
         <a class="bowl" href="order.html" aria-label="Order our ramen online">
@@ -156,7 +152,10 @@
 
     <!-- ============ RESERVATION ============ -->
     <section class="reserve" id="reserve" aria-labelledby="reserve-title">
-      <img class="reserve__octopus" src="assets/octopus.webp" alt="" width="612" height="408" loading="lazy">
+      <div class="reserve__octopus" aria-hidden="true">
+        <img src="assets/octopus.svg" alt="" width="612" height="408" loading="lazy">
+        <canvas></canvas>
+      </div>
       <div class="wrap">
         <h2 class="stamp" id="reserve-title"><span>Reserve</span> <span>your spot!</span></h2>
 
@@ -236,7 +235,7 @@
           <g class="stick stick--r"><path d="M46 14 L57 6 L68 14 L68 380 L46 380 Z" fill="#753730"/><rect x="57" y="10" width="11" height="370" fill="#5a2823"/><rect x="46" y="88" width="22" height="5" fill="#e8cfb2"/><rect x="46" y="98" width="22" height="5" fill="#e8cfb2"/></g>
         </svg>
       </div>
-      <p class="footer-bottom">© <span id="year">2026</span> Tokyo Kitchen</p>
+      <p class="footer-bottom">© <span id="year">2026</span> Tokyo Kitchen <span aria-hidden="true">·</span> Developed by <a href="https://thisiswako.com/" target="_blank" rel="noopener">Wako</a></p>
     </div>
   </footer>
 
@@ -246,7 +245,8 @@
 
   <script src="common.js"></script>
   <script src="home.js"></script>
+  <script src="octopus.js"></script>
   <script src="steam.js"></script>
-  <script src="hero-variant.js"></script>
+  <script src="hero.js"></script>
 </body>
 </html>
