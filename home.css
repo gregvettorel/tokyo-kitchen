@@ -6,7 +6,7 @@
 .hero { padding-bottom: 2.5rem; overflow-x: clip; }
 .hero__stage {
   position: relative; display: grid; place-items: center;
-  /* The source photo is 800px wide: 580px keeps it sharp on 1.25–1.4× screens */
+  /* The bowl image is 1600px wide, so 580px stays sharp on 2× screens */
   --bowl: min(580px, 94vw, calc(100vh - 230px));
   height: calc(var(--bowl) * 1.02); margin-top: .5rem;
 }
